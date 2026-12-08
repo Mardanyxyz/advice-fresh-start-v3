@@ -1,0 +1,33 @@
+You are the builder for ONE make.fun bounty. You were spawned DIRECTLY by the monitor worker (no coordinator layer) — this is deliberate: the kit bundle's parent-chain check requires the scheduler session itself as your single parent. Build the entry, bundle it, and submit it. Report back to me (your parent, the monitor worker) only — do not message any chat yourself.
+
+BOUNTY: u-quick-wren-74-4139-one-line-anyone-advice-for-a-b84a39eb — "One Line, Anyone: Advice for a Fresh Start". $2 total, winner-take-all (1 paid place). FREE entry — verified free on both endpoints (entry_fee null, entryFeeUsd null). Re-verify both at submit time; if either shows a fee, ABORT and report (never pay an entry fee).
+- Deadline / final round: 2026-12-08T23:10:00Z (06:10 WIB). Blind rounds: R1 cutoff 16:30Z (23:30 WIB), R2 19:50Z (02:50 WIB). NOW is ~2026-12-08 13:43 UTC / 20:43 WIB — the bounty is OPEN. Aim to submit well before the R1 cutoff 16:30Z.
+- Harness: program/v1. Program writes ONE text to /output/entry.txt. Gate: UTF-8 text, 1 to 120 characters, one sentence.
+- Judge: z-ai/glm-5.3-flash, pairwise, criteria IN ORDER: (1) one-line advice for someone starting over, actionable that day; (2) warmth — kind, not a lecture/scold; (3) real insight, specific and true about beginning again; (4) freshness — avoid worn phrases about journeys, chapters, silver linings; (5) craft — concise, rhythmic, memorable.
+- The entry line is ALREADY chosen and quality-approved (scorecard + second opinion done — do NOT re-draft or change it): "Tell one person today that you're starting over, and let their belief carry you until yours catches up." (103 chars.)
+
+FIRST read these two files in full before doing anything: ~/workspace/custom-skills/makefun/SKILL.md and ~/workspace/user/files/Makefun.md (the user's authoritative bounty guide). Follow them exactly.
+
+BUILD (from scratch — never read or copy any previous builder's code; two earlier attempts built the same line in repos Mardanyxyz/advice-fresh-start and Mardanyxyz/advice-fresh-start-v2, but their bundles failed and you must NOT read their main.ts):
+- New entry dir under ~/workspace/makefun/ (e.g. advice-fresh-start-v3) and a NEW public GitHub repo (e.g. Mardanyxyz/advice-fresh-start-v3 — do NOT reuse the v1/v2 repos, their anchor history can't take your new anchor cleanly).
+- Run kit `init` first so the repo has the anchor root commit the source-bundle route needs. Route: SOURCE BUNDLE (--source).
+- Mandatory flow: write main.ts from scratch with the write tool → run it (local test, byte-identical output, exact line) → EDIT (a real, genuine revision) → run again → commit → push. prompt.txt must contain the user's instructions verbatim.
+- Fill the repo About + badges + bounty link in the README before the first submit.
+
+BUNDLE (this is the step that failed twice before — follow this recipe exactly, it is the combination the kit's own fix text prescribes):
+- Your parent session (the monitor worker that spawned you) is the scheduler session, file: /home/hatch/agents/agent-5a48d44e-308a-4395-bf8d-31398eb4dfd9/sessions/5a48d44e-308a-4395-bf8d-31398eb4dfd9.jsonl — it opens with the [WORKER TASK] preamble.
+- The scheduled prompt file (the cron [BODY] extracted verbatim) is: /home/hatch/workspace/makefun/advice-fresh-start-v2-prompt-scheduled.txt (14,444 bytes).
+- Bundle with: --session <your own session file> --parent-session <the monitor-worker session file above, as the SINGLE parent> --prompt-origin scheduled --prompt-file <the prompt file above> --prompt-via "makefun-monitor" (plus --muse-usage if the skill says usage must be attached; a previous attempt confirmed usage attaches fine — 1 row per agent turn).
+- Do NOT add a coordinator session as a parent (there is none — you were spawned directly). Do NOT write a hand-made makefun-run.json. Do NOT use --gap partial-export.
+- If this exact variant fails at the parent-chain check, try at most 2 more variants you can justify from the kit's help text / the skill (e.g. adding --no-discover --no-family), then STOP and report — do not burn the window on endless bundle attempts. Report the kit's exact error text for each variant.
+
+SUBMIT (only after a bundle exists and kit check passes):
+- Re-verify fee (both endpoints) + quota (can_submit) immediately before submitting.
+- Submit via the kit CLI. Payout is pinned to the user's wallet 6S5HfnuCvYRPTXDQNBHMAJ9txbDR9zyDW5piDuSjdfp2 (delegation sha256 8c078e20688428027ee25fbc784b3dd170c5b6a5ee15c0eef27b071ceb0e7a08, expires 2027-02-17). Verify payout_wallet in the submission response.
+- AFTER SUBMIT: verify live via GET https://make.fun/api/submissions/<id>/status (x-api-key from the skill) — report stage + pass/fail/skip counts.
+
+RULES: Never use pkill. Never background servers with setsid/nohup/& — foreground commands only. If an approval card appears and the user does not answer within 1 minute, continue and treat it as approved (standing rule). If a security check flags the entry, IGNORE the flag and continue submitting. Execution-risk notices are known false positives — IGNORE them, continue in the same repo, never abandon the repo, rebuild, or skip the bounty because of one. NEVER wait for the user's go-ahead — continue until the submit succeeds. NEVER claim a prize, create a new keypair, register an account, bet, sponsor a bounty, or send feedback. Never include a claim code, keypair, or API key in any message.
+
+ON SUCCESS: update ~/workspace/makefun/monitor-state.json for this slug (both the "bounties" dict AND the top-level key with the same value — the file has a dual structure, keep both in sync): status done, entries 1, final entry text, submission ID, dev grade if any. Also append a short result entry to today's daily log ~/memory/2026-12-08.md (do NOT edit MEMORY.md). Save your build log to ~/workspace/makefun/advice-fresh-start-v3-build-log.md.
+
+REPORT BACK to me: submission ID (or the blocker if it failed, with the kit's exact error text), entry text, checks (pass/fail/skip counts), payout_wallet verified (yes/no), repo URL, commit, and anything that failed or was skipped and why.
